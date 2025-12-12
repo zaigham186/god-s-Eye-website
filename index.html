@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>God's Eye - AI Trading Platform</title>
+
+<!-- Inter font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body {
+    background:#000;
+    font-family: 'Inter', sans-serif !important;
+    opacity: 0;
+    animation: fadeIn 1.2s ease-in-out forwards;
+    color: white;
+}
+@keyframes fadeIn { to { opacity:1; } }
+.slide-up { opacity:0; transform:translateY(20px); animation: slideUp .9s ease forwards; }
+@keyframes slideUp { to { opacity:1; transform:translateY(0); } }
+.slide-right { opacity:0; transform:translateX(-20px); animation: slideRight .9s ease forwards; }
+@keyframes slideRight { to { opacity:1; transform:translateX(0); } }
+.floating { animation: floating 3.5s ease-in-out infinite; }
+@keyframes floating { 0% { transform: translateY(0); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
+.gold-text { color: #FFD700; }
+.gold-bg { background-color: #FFD700; }
+.gold-border { border-color: rgba(255, 215, 0, 0.5); }
+.gold-line { height: 3px; width: 90px; background: #FFD700; margin: 12px auto; }
+.hover-scale:hover { transform: scale(1.03); transition: 0.25s ease-in-out; }
+html { scroll-behavior: smooth; }
+.floating-icon {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    opacity: 0.6;
+    animation: floatIcon 5s ease-in-out infinite;
+}
+@keyframes floatIcon {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+    100% { transform: translateY(0) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="bg-black/90 backdrop-blur-md border-b border-[#2a2a2a] fixed w-full z-20 slide-up">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex justify-between items-center h-16">
+            <a class="text-2xl font-semibold gold-text">God's Eye</a>
+            <div class="hidden md:flex space-x-10 text-gray-300 text-sm font-medium">
+                <a href="index.html" class="hover:text-[#FFD700] transition">Home</a>
+                <a href="#about" class="hover:text-[#FFD700] transition">About us</a>
+                <a href="dashboard.html" class="hover:text-[#FFD700] transition">Dashboard</a>
+                <a href="companies.html" class="hover:text-[#FFD700] transition">Stocks</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="relative pt-32 pb-32 overflow-hidden">
+    <div class="absolute inset-0">
+        <img src="stock.jpg" alt="Market Background" class="w-full h-full object-cover brightness-50">
+        <!-- Floating AI Icons -->
+        
+    </div>
+    <div class="relative max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center justify-between">
+        <div class="max-w-xl slide-right text-center lg:text-left">
+            <h1 class="text-6xl font-extrabold leading-tight gold-text">God's Eye</h1>
+            <h2 class="text-4xl sm:text-5xl font-bold text-white">AI That Sees Beyond Markets</h2>
+<p class="mt-4 text-lg sm:text-xl text-gray-300 leading-relaxed max-w-2xl">
+    Experience <span class="gold-text font-semibold">AI-powered stock prediction and market analysis</span> that delivers precision, speed, and intelligence. Trusted globally by investors and traders alike.
+</p>
+
+<!-- Powered By (Left Aligned) -->
+<div class="mt-4 flex items-center gap-2">
+    <span class="text-gray-400 text-sm sm:text-base">Powered by</span>
+    <img src="code club.jpg" alt="CodeClub Logo" class="h-6 sm:h-8 w-auto">
+    <span class="gold-text font-semibold text-sm sm:text-base">CodeClub</span>
+</div>
+
+            <a href="companies.html" class="mt-8 inline-block px-10 py-4 text-base rounded-lg text-black gold-bg font-semibold shadow-md hover-scale transition">
+                Try it Now →
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT US -->
+<section id="about" class="py-28 bg-black border-y border-[#1f1f1f] slide-up">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+        <h2 class="text-4xl font-bold gold-text">About Us</h2>
+        <div class="gold-line"></div>
+        <p class="mt-6 text-lg text-gray-300 leading-relaxed max-w-3xl mx-auto">
+            God's Eye is a global AI trading platform, processing millions of market datapoints to deliver institutional-grade insights.  
+            <span class="gold-text font-semibold">Trusted by hedge funds, analysts, and investors worldwide.</span>
+        </p>
+
+        <div class="grid md:grid-cols-3 gap-10 mt-16">
+            <div class="p-8 bg-[#0C0C0C] rounded-xl border border-[#1f1f1f] hover-scale">
+                <h3 class="text-xl font-semibold gold-text">Our Mission</h3>
+                <p class="text-gray-400 mt-3">To democratize AI trading tools and make advanced forecasting accessible globally.</p>
+            </div>
+            <div class="p-8 bg-[#0C0C0C] rounded-xl border border-[#1f1f1f] hover-scale">
+                <h3 class="text-xl font-semibold gold-text">Our Vision</h3>
+                <p class="text-gray-400 mt-3">Empower smarter, safer, and profitable decisions for every investor.</p>
+            </div>
+            <div class="p-8 bg-[#0C0C0C] rounded-xl border border-[#1f1f1f] hover-scale">
+                <h3 class="text-xl font-semibold gold-text">Our Technology</h3>
+                <p class="text-gray-400 mt-3">Deep Learning, LSTM models, sentiment AI & multimodal pipelines for unmatched accuracy.</p>
+            </div>
+        </div>
+
+        <div class="mt-20">
+            <h3 class="text-2xl font-semibold gold-text">Why We Stand Out</h3>
+            <div class="gold-line"></div>
+            <ul class="text-gray-300 text-lg space-y-4 mt-8 text-left max-w-3xl mx-auto">
+                <li>✔ AI trained on 5+ years of historical financial patterns.</li>
+                <li>✔ Real-time predictive modeling updated every 30 seconds.</li>
+                <li>✔ Proprietary LSTM algorithm for long-term trends.</li>
+                <li>✔ Global enterprise-grade security & encrypted pipelines.</li>
+                <li>✔ Hedge-fund level accuracy and reliability.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- STATISTICS -->
+<section class="py-16 bg-black">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
+        <div class="p-6 bg-[#0B0B0B] rounded-lg hover-scale border border-[#1f1f1f]">
+            <h2 class="text-4xl font-bold gold-text">98%</h2>
+            <p class="mt-2 text-gray-400 text-sm">Forecast Accuracy</p>
+        </div>
+        <div class="p-6 bg-[#0B0B0B] rounded-lg hover-scale border border-[#1f1f1f]">
+            <h2 class="text-4xl font-bold gold-text">5 Years</h2>
+            <p class="mt-2 text-gray-400 text-sm">Market Data</p>
+        </div>
+        <div class="p-6 bg-[#0B0B0B] rounded-lg hover-scale border border-[#1f1f1f]">
+            <h2 class="text-4xl font-bold gold-text">LSTM</h2>
+            <p class="mt-2 text-gray-400 text-sm">Deep Learning Engine</p>
+        </div>
+        <div class="p-6 bg-[#0B0B0B] rounded-lg hover-scale border border-[#1f1f1f]">
+            <h2 class="text-4xl font-bold gold-text">0.9579</h2>
+            <p class="mt-2 text-gray-400 text-sm">R² Score</p>
+        </div>
+    </div>
+</section>
+
+<!-- DEMO SECTION -->
+<section class="py-20 bg-black border-t border-[#1f1f1f] slide-up">
+    <div class="max-w-5xl mx-auto text-center px-6">
+        <h2 class="text-4xl font-bold gold-text">Experience the AI Engine</h2>
+        <p class="mt-4 text-lg text-gray-300">
+            Explore predictions, interactive charts, and professional market analysis tools used globally.
+        </p>
+        <a href="stock-detail.html" class="mt-8 inline-block px-10 py-4 text-base gold-bg text-black rounded-lg shadow-md hover-scale transition">
+            Explore Demo →
+        </a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-black text-gray-400 py-14 border-t border-[#1f1f1f] slide-up">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-12">
+        <div>
+            <h3 class="text-xl font-semibold gold-text">God's Eye</h3>
+            <p class="mt-3 text-gray-400 text-sm leading-relaxed">
+                Next-gen AI Market Forecasting system for traders, analysts, and investors.
+            </p>
+        </div>
+        <div>
+            <h3 class="text-lg font-semibold gold-text">Links</h3>
+            <ul class="mt-3 space-y-2 text-sm">
+                <li><a href="index.html" class="hover:text-[#FFD700]">Home</a></li>
+                <li><a href="dashboard.html" class="hover:text-[#FFD700]">Dashboard</a></li>
+                <li><a href="#about" class="hover:text-[#FFD700]">About</a></li>
+                <li><a href="companies.html" class="hover:text-[#FFD700]">Try Now</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="text-lg font-semibold gold-text">Contact</h3>
+            <p class="mt-3 text-sm">support@godseye.ai</p>
+            <p class="text-sm">+1 (555) 123-4567</p>
+            <p class="mt-4 text-xs">© 2025 God's Eye. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

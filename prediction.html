@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Stock Prediction & Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body { background: #000; }
+    </style>
+</head>
+
+<body class="text-white">
+
+<!-- MAIN WRAPPER -->
+<div class="max-w-5xl mx-auto py-10">
+
+    <!-- Company Header -->
+    <div class="text-center mb-10">
+        <img id="companyLogo" class="w-20 mx-auto mb-4">
+        <h1 id="companyName" class="text-4xl font-bold text-yellow-400"></h1>
+        <p id="ticker" class="text-gray-400 text-lg"></p>
+    </div>
+
+    <!-- AI Risk Badge -->
+    <div class="flex justify-center mb-8">
+        <span id="riskBadge" class="px-4 py-2 rounded-full text-black font-bold"></span>
+    </div>
+
+    <!-- Main Prediction Chart -->
+    <div class="bg-gray-900 p-6 rounded-2xl shadow-lg mb-10">
+        <h2 class="text-2xl font-semibold text-yellow-400 mb-4">🔮 AI 7-Day Price Forecast</h2>
+        <canvas id="mainChart"></canvas>
+    </div>
+
+    <!-- AI Recommendation Row -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+
+        <div class="bg-gray-900 p-6 rounded-xl shadow-lg text-center">
+            <h3 class="text-xl text-yellow-400 mb-2">📊 AI Recommendation</h3>
+            <p id="aiRecommendation" class="text-3xl font-bold"></p>
+        </div>
+
+        <div class="bg-gray-900 p-6 rounded-xl shadow-lg text-center">
+            <h3 class="text-xl text-yellow-400 mb-2">📈 Momentum Score</h3>
+            <p id="momentumScore" class="text-3xl font-bold"></p>
+        </div>
+
+        <div class="bg-gray-900 p-6 rounded-xl shadow-lg text-center">
+            <h3 class="text-xl text-yellow-400 mb-2">⚠ Volatility Index</h3>
+            <p id="volatility" class="text-3xl font-bold"></p>
+        </div>
+
+    </div>
+
+    <!-- Trend Sparkline -->
+    <div class="bg-gray-900 p-6 rounded-2xl shadow-lg mb-10">
+        <h2 class="text-2xl font-semibold text-yellow-400 mb-4">📉 3-Month Trendline</h2>
+        <canvas id="trendChart"></canvas>
+    </div>
+
+    <!-- AI Analysis Summary -->
+    <div class="bg-gray-900 p-6 rounded-2xl shadow-lg">
+        <h2 class="text-2xl font-semibold text-yellow-400 mb-4">🧠 AI Deep Analysis</h2>
+        <p id="aiSummary" class="text-gray-300 text-lg leading-relaxed"></p>
+    </div>
+
+</div>
+
+<script>
+/* ------------------------------
+    COMPANY DATA SET (12 STOCKS)
+--------------------------------*/
+const companyData = {
+    "AAPL": {
+        name: "Apple Inc.",
+        logo: "https://logo.clearbit.com/apple.com",
+        summary: "Apple shows consistent upward momentum backed by strong device sales and expanding services revenue.",
+        risk: "Low",
+        recommendation: "BUY"
+    },
+    "MSFT": {
+        name: "Microsoft Corp.",
+        logo: "https://logo.clearbit.com/microsoft.com",
+        summary: "Cloud growth and AI integration strengthen Microsoft's long-term outlook.",
+        risk: "Low",
+        recommendation: "BUY"
+    },
+    "GOOGL": {
+        name: "Google (Alphabet)",
+        logo: "https://logo.clearbit.com/google.com",
+        summary: "Advertising revenue recovery and AI development contribute to a bullish forecast.",
+        risk: "Medium",
+        recommendation: "HOLD"
+    },
+    "AMZN": {
+        name: "Amazon",
+        logo: "https://logo.clearbit.com/amazon.com",
+        summary: "Logistics innovation and AWS growth create strong upward potential.",
+        risk: "Medium",
+        recommendation: "BUY"
+    },
+    "TSLA": {
+        name: "Tesla",
+        logo: "https://logo.clearbit.com/tesla.com",
+        summary: "High volatility but long-term EV dominance supports growth.",
+        risk: "High",
+        recommendation: "HOLD"
+    },
+    "META": {
+        name: "Meta",
+        logo: "https://logo.clearbit.com/meta.com",
+        summary: "AI investments and ad improvements drive positive recovery.",
+        risk: "Medium",
+        recommendation: "BUY"
+    },
+    "NVDA": {
+        name: "NVIDIA",
+        logo: "https://logo.clearbit.com/nvidia.com",
+        summary: "Explosive AI chip demand pushes NVIDIA’s momentum strongly upward.",
+        risk: "Low",
+        recommendation: "STRONG BUY"
+    },
+    "NFLX": {
+        name: "Netflix",
+        logo: "https://logo.clearbit.com/netflix.com",
+        summary: "Subscriber growth and global expansion lead to steady gains.",
+        risk: "Medium",
+        recommendation: "HOLD"
+    },
+    "NKE": {
+        name: "Nike",
+        logo: "https://logo.clearbit.com/nike.com",
+        summary: "Stable global demand predicts slow but steady upward movement.",
+        risk: "Low",
+        recommendation: "BUY"
+    },
+    "ORCL": {
+        name: "Oracle",
+        logo: "https://logo.clearbit.com/oracle.com",
+        summary: "Cloud transformation boosts Oracle’s financial health.",
+        risk: "Low",
+        recommendation: "HOLD"
+    },
+    "V": {
+        name: "Visa",
+        logo: "https://logo.clearbit.com/visa.com",
+        summary: "Rising global transactions support strong long-term performance.",
+        risk: "Low",
+        recommendation: "BUY"
+    },
+    "WMT": {
+        name: "Walmart",
+        logo: "https://logo.clearbit.com/walmart.com",
+        summary: "Retail dominance and strong earnings indicate stable growth.",
+        risk: "Low",
+        recommendation: "BUY"
+    }
+};
+
+/* Fetch Symbol from URL */
+const urlParams = new URLSearchParams(window.location.search);
+const symbol = urlParams.get("symbol");
+const stock = companyData[symbol];
+
+/* Apply UI Data */
+document.getElementById("companyName").textContent = stock.name;
+document.getElementById("ticker").textContent = `Ticker: ${symbol}`;
+document.getElementById("companyLogo").src = stock.logo;
+document.getElementById("aiSummary").textContent = stock.summary;
+document.getElementById("aiRecommendation").textContent = stock.recommendation;
+
+/* Random Scores for Realistic Effect */
+document.getElementById("momentumScore").textContent = Math.floor(Math.random() * 30 + 70) + "%";
+document.getElementById("volatility").textContent = Math.floor(Math.random() * 40 + 10) + "%";
+
+/* Risk Badge Color */
+const riskBadge = document.getElementById("riskBadge");
+riskBadge.textContent = stock.risk + " Risk";
+
+if (stock.risk === "Low") riskBadge.classList.add("bg-green-400");
+if (stock.risk === "Medium") riskBadge.classList.add("bg-yellow-400");
+if (stock.risk === "High") riskBadge.classList.add("bg-red-500");
+
+/* 7-Day AI Forecast Chart */
+new Chart(document.getElementById("mainChart"), {
+    type: "line",
+    data: {
+        labels: ["Day 1","Day 2","Day 3","Day 4","Day 5","Day 6","Day 7"],
+        datasets: [{
+            label: "Predicted Price Movement (%)",
+            data: Array.from({length: 7}, () => (Math.random() * 4 + 1).toFixed(2)),
+            borderWidth: 3,
+            tension: 0.4
+        }]
+    }
+});
+
+/* 3-Month Trend Sparkline */
+new Chart(document.getElementById("trendChart"), {
+    type: "line",
+    data: {
+        labels: [...Array(90).keys()].map(() => ""),
+        datasets: [{
+            data: Array.from({length: 90}, () => (Math.random() * 2 + 98).toFixed(2)),
+            borderWidth: 1,
+            tension: 0.4
+        }]
+    },
+    options: {
+        plugins: { legend: { display: false } },
+        scales: { x: { display: false }, y: { display: false } }
+    }
+});
+</script>
+
+</body>
+</html>

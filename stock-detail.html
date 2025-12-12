@@ -1,0 +1,137 @@
+<!-- stock-detail.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>God's Eye - Stock Detail</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-black text-gold font-sans antialiased">
+
+  <!-- Navbar -->
+  <nav class="bg-gray-900 shadow-md fixed w-full z-10 top-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="text-2xl font-bold text-yellow-500">God's Eye</a>
+      <div class="space-x-4">
+        <a href="dashboard.html" class="text-gray-300 hover:text-yellow-400">Dashboard</a>
+        <a href="companies.html" class="text-gray-300 hover:text-yellow-400">Stocks</a>
+        <a href="about.html" class="text-gray-300 hover:text-yellow-400">About Us</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="pt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Company Header -->
+    <div class="flex items-center space-x-6 mb-6">
+      <img id="company-logo" class="h-16 w-16 rounded-full border-2 border-yellow-500" src="" alt="Company Logo">
+      <div>
+        <h1 id="company-name" class="text-3xl font-bold text-yellow-400"></h1>
+        <p class="text-gray-300 mt-1" id="current-price"></p>
+        <p class="mt-1" id="change"></p>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-gray-900 p-6 rounded-lg shadow-md">
+        <h2 class="text-xl font-semibold text-yellow-400 mb-2">Price & Prediction</h2>
+        <canvas id="priceChart"></canvas>
+      </div>
+
+      <div class="bg-gray-900 p-6 rounded-lg shadow-md">
+        <h2 class="text-xl font-semibold text-yellow-400 mb-2">AI Prediction</h2>
+        <canvas id="predictionChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Stock Metrics -->
+    <div class="mt-6 bg-gray-900 p-6 rounded-lg shadow-md">
+      <h2 class="text-xl font-semibold text-yellow-400 mb-4">Stock Details</h2>
+      <ul class="text-gray-300 space-y-2">
+        <li><strong>Market Cap:</strong> <span id="marketCap"></span></li>
+        <li><strong>P/E Ratio:</strong> <span id="pe"></span></li>
+        <li><strong>Dividend Yield:</strong> <span id="dividend"></span></li>
+        <li><strong>52-Week High:</strong> <span id="high52"></span></li>
+        <li><strong>52-Week Low:</strong> <span id="low52"></span></li>
+      </ul>
+    </div>
+
+  </div>
+  <div class="flex justify-center mt-6">
+  <a href="prediction.html?symbol=AAPL"
+  
+     id="predictBtn"
+     class="inline-flex items-center px-6 py-3 bg-yellow-600 text-black font-semibold rounded-lg shadow hover:bg-yellow-700 transition">
+     Prediction & Analysis
+  </a>
+</div>
+
+
+  <script>
+    // Stock Data for 12 companies
+    const stockData = {
+      AAPL: { name:"Apple Inc.", logo:"https://logo.clearbit.com/apple.com", currentPrice:150.25, change:2.5, historical:[145,148,150,147,152,150], predicted:[150,151,153,155,154,156,157], marketCap:"$2.5T", pe:"28.5", dividend:"0.6%", high52:"$182.94", low52:"$116.21" },
+      TSLA: { name:"Tesla Inc.", logo:"https://logo.clearbit.com/tesla.com", currentPrice:720.50, change:-1.2, historical:[700,710,725,730,720,715], predicted:[715,718,722,728,730,732,735], marketCap:"$800B", pe:"60.2", dividend:"0%", high52:"$900", low52:"$580" },
+      AMZN: { name:"Amazon.com Inc.", logo:"https://logo.clearbit.com/amazon.com", currentPrice:3400, change:0.8, historical:[3300,3350,3380,3390,3400,3410], predicted:[3410,3420,3435,3440,3450,3460,3475], marketCap:"$1.7T", pe:"59.3", dividend:"0%", high52:"$3773", low52:"$2880" },
+      MSFT: { name:"Microsoft Corp.", logo:"https://logo.clearbit.com/microsoft.com", currentPrice:250, change:1.8, historical:[240,245,248,249,250,251], predicted:[251,253,255,257,258,260,262], marketCap:"$2.1T", pe:"35.2", dividend:"0.9%", high52:"$305", low52:"$200" },
+      GOOG: { name:"Alphabet Inc.", logo:"https://logo.clearbit.com/abc.xyz", currentPrice:2800, change:-0.5, historical:[2700,2750,2780,2790,2800,2810], predicted:[2810,2825,2835,2840,2850,2860,2870], marketCap:"$1.9T", pe:"30.1", dividend:"0%", high52:"$3030", low52:"$2200" },
+      META: { name:"Meta Platforms, Inc.", logo:"https://logo.clearbit.com/meta.com", currentPrice:210, change:-0.8, historical:[200,205,210,208,212,210], predicted:[210,212,215,218,217,220,222], marketCap:"$900B", pe:"26.5", dividend:"0%", high52:"$380", low52:"$150" },
+      NVDA: { name:"NVIDIA Corp.", logo:"https://logo.clearbit.com/nvidia.com", currentPrice:580, change:2.2, historical:[550,560,570,575,580,585], predicted:[585,590,595,600,605,610,615], marketCap:"$750B", pe:"90.1", dividend:"0.1%", high52:"$800", low52:"$400" },
+      INTL: { name:"Intel Corp.", logo:"https://logo.clearbit.com/intel.com", currentPrice:55, change:-1.0, historical:[50,52,54,56,55,57], predicted:[57,58,59,60,61,62,63], marketCap:"$220B", pe:"12.8", dividend:"2.5%", high52:"$68", low52:"$42" },
+      ORCL: { name:"Oracle Corp.", logo:"https://logo.clearbit.com/oracle.com", currentPrice:90, change:-0.7, historical:[85,88,89,91,90,92], predicted:[92,93,94,95,96,97,98], marketCap:"$250B", pe:"20.5", dividend:"1.5%", high52:"$107", low52:"$75" },
+      DIS: { name:"The Walt Disney Co.", logo:"https://logo.clearbit.com/disney.com", currentPrice:110, change:1.3, historical:[105,107,108,109,110,111], predicted:[111,112,113,115,116,117,118], marketCap:"$350B", pe:"28.0", dividend:"1.2%", high52:"$150", low52:"$90" },
+      KO: { name:"Coca-Cola Co.", logo:"https://logo.clearbit.com/coca-colacompany.com", currentPrice:60, change:0.9, historical:[58,59,60,61,60,62], predicted:[62,63,64,65,66,67,68], marketCap:"$260B", pe:"25.4", dividend:"3.1%", high52:"$65", low52:"$50" },
+      PFE: { name:"Pfizer Inc.", logo:"https://logo.clearbit.com/pfizer.com", currentPrice:48, change:0.7, historical:[45,46,47,48,49,48], predicted:[48,49,50,51,52,53,54], marketCap:"$270B", pe:"20.0", dividend:"3.5%", high52:"$60", low52:"$38" }
+    };
+
+    // Get symbol from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const symbol = urlParams.get('symbol') || 'AAPL';
+    const company = stockData[symbol];
+
+    // Populate HTML
+    document.getElementById('company-name').textContent = company.name;
+    document.getElementById('company-logo').src = company.logo;
+    document.getElementById('current-price').textContent = `$${company.currentPrice}`;
+    document.getElementById('change').textContent = `${company.change > 0 ? '+' : ''}${company.change}%`;
+    document.getElementById('marketCap').textContent = company.marketCap;
+    document.getElementById('pe').textContent = company.pe;
+    document.getElementById('dividend').textContent = company.dividend;
+    document.getElementById('high52').textContent = company.high52;
+    document.getElementById('low52').textContent = company.low52;
+
+    // Price Chart
+    const ctxPrice = document.getElementById('priceChart').getContext('2d');
+    new Chart(ctxPrice, {
+      type: 'line',
+      data: {
+        labels: ['Day 1','Day 2','Day 3','Day 4','Day 5','Day 6'],
+        datasets: [{ label: 'Historical', data: company.historical, borderColor: 'gold', fill: false }]
+      },
+      options: { responsive:true, plugins:{legend:{display:true, labels:{color:'yellow'}}}, scales:{x:{ticks:{color:'yellow'}},y:{ticks:{color:'yellow'}}} }
+    });
+
+    // AI Prediction Chart
+    const ctxPred = document.getElementById('predictionChart').getContext('2d');
+    new Chart(ctxPred, {
+      type: 'line',
+      data: {
+        labels: ['Day 1','Day 2','Day 3','Day 4','Day 5','Day 6','Day 7'],
+        datasets: [{ label: 'AI Prediction', data: company.predicted, borderColor: 'black', borderDash:[5,5], fill: false }]
+      },
+      options: { responsive:true, plugins:{legend:{display:true, labels:{color:'yellow'}}}, scales:{x:{ticks:{color:'yellow'}},y:{ticks:{color:'yellow'}}} }
+    });
+  </script>
+
+  <style>
+    .text-gold { color: #FFD700; }
+    a { color: #FFD700; }
+    a:hover { color: #FFA500; }
+  </style>
+
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>God's Eye - Stocks</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    body { background:#000; color:white; font-family:'Inter', sans-serif; }
+    a { transition: all 0.3s ease; }
+    .gold-text { color:#FFD700; }
+    .gold-bg { background-color:#FFD700; color:black; }
+    .card { background:#0C0C0C; border:1px solid rgba(255,215,0,0.3); border-radius:1rem; padding:1.5rem; transition:transform 0.3s; }
+    .card:hover { transform:scale(1.03); }
+    .btn-gold { background:#FFD700; color:#000; padding:0.5rem 1rem; border-radius:0.5rem; font-weight:600; }
+    .btn-gold:hover { background:#FFC200; }
+    .sparkline { margin-top:0.5rem; }
+    nav { background:#000; border-bottom:1px solid rgba(255,215,0,0.2); }
+    nav a { color:#ccc; font-weight:500; padding:0.25rem 0.5rem; border-bottom:2px solid transparent; }
+    nav a:hover { color:#FFD700; border-color:#FFD700; }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="fixed w-full z-10 px-6 py-3 flex justify-between items-center">
+    <a href="index.html" class="text-xl font-bold gold-text">God's Eye</a>
+    <div class="hidden sm:flex space-x-4">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="about.html">About Us</a>
+    </div>
+</nav>
+
+<!-- Content -->
+<div class="pt-24 max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+    <h1 class="text-3xl font-bold mb-6 gold-text">Stocks Overview</h1>
+
+    <!-- Stocks Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Apple -->
+        <div class="card flex flex-col items-center text-center">
+            <img src="https://logo.clearbit.com/apple.com" alt="AAPL Logo" class="h-12 w-12 mb-3 rounded-full">
+            <h3 class="text-lg font-semibold gold-text">Apple Inc. <span class="text-gray-400">AAPL</span></h3>
+            <p class="mt-1 text-2xl font-bold">$150.25</p>
+            <p class="mt-1 text-green-500 font-medium">▲ 2.5% (24h)</p>
+            <canvas id="sparkAAPL" class="sparkline w-full h-14"></canvas>
+            <div class="mt-3 w-full flex justify-between text-sm text-gray-400">
+                <span>Volume: 1.2M</span>
+                <span>Market Cap: $2.5T</span>
+                <span>52W High: $180</span>
+            </div>
+            <a href="stock-detail.html?symbol=AAPL" class="btn-gold mt-4 inline-block">View More</a>
+        </div>
+
+        <!-- Tesla -->
+        <div class="card flex flex-col items-center text-center">
+            <img src="https://logo.clearbit.com/tesla.com" alt="TSLA Logo" class="h-12 w-12 mb-3 rounded-full">
+            <h3 class="text-lg font-semibold gold-text">Tesla Inc. <span class="text-gray-400">TSLA</span></h3>
+            <p class="mt-1 text-2xl font-bold">$720.50</p>
+            <p class="mt-1 text-red-500 font-medium">▼ 1.2% (24h)</p>
+            <canvas id="sparkTSLA" class="sparkline w-full h-14"></canvas>
+            <div class="mt-3 w-full flex justify-between text-sm text-gray-400">
+                <span>Volume: 1.1M</span>
+                <span>Market Cap: $800B</span>
+                <span>52W High: $900</span>
+            </div>
+            <a href="stock-detail.html?symbol=TSLA" class="btn-gold mt-4 inline-block">View More</a>
+        </div>
+
+        <!-- Microsoft -->
+        <div class="card flex flex-col items-center text-center">
+            <img src="https://logo.clearbit.com/microsoft.com" alt="MSFT Logo" class="h-12 w-12 mb-3 rounded-full">
+            <h3 class="text-lg font-semibold gold-text">Microsoft Corp. <span class="text-gray-400">MSFT</span></h3>
+            <p class="mt-1 text-2xl font-bold">$250.10</p>
+            <p class="mt-1 text-green-500 font-medium">▲ 1.8% (24h)</p>
+            <canvas id="sparkMSFT" class="sparkline w-full h-14"></canvas>
+            <div class="mt-3 w-full flex justify-between text-sm text-gray-400">
+                <span>Volume: 1.0M</span>
+                <span>Market Cap: $2.2T</span>
+                <span>52W High: $280</span>
+            </div>
+            <a href="stock-detail.html?symbol=MSFT" class="btn-gold mt-4 inline-block">View More</a>
+        </div>
+
+        <!-- Google -->
+        <div class="card flex flex-col items-center text-center">
+            <img src="https://logo.clearbit.com/google.com" alt="GOOGL Logo" class="h-12 w-12 mb-3 rounded-full">
+            <h3 class="text-lg font-semibold gold-text">Alphabet Inc. <span class="text-gray-400">GOOGL</span></h3>
+            <p class="mt-1 text-2xl font-bold">$2800.50</p>
+            <p class="mt-1 text-red-500 font-medium">▼ 1.5% (24h)</p>
+            <canvas id="sparkGOOGL" class="sparkline w-full h-14"></canvas>
+            <div class="mt-3 w-full flex justify-between text-sm text-gray-400">
+                <span>Volume: 900k</span>
+                <span>Market Cap: $1.8T</span>
+                <span>52W High: $3100</span>
+            </div>
+            <a href="stock-detail.html?symbol=GOOGL" class="btn-gold mt-4 inline-block">View More</a>
+        </div>
+
+        <!-- Meta -->
+        <div class="card flex flex-col items-center text-center">
+            <img src="https://logo.clearbit.com/meta.com" alt="META Logo" class="h-12 w-12 mb-3 rounded-full">
+            <h3 class="text-lg font-semibold gold-text">Meta Platforms <span class="text-gray-400">META</span></h3>
+            <p class="mt-1 text-2xl font-bold">$210.00</p>
+            <p class="mt-1 text-red-500 font-medium">▼ 0.8% (24h)</p>
+            <canvas id="sparkMETA" class="sparkline w-full h-14"></canvas>
+            <div class="mt-3 w-full flex justify-between text-sm text-gray-400">
+                <span>Volume: 720k</span>
+                <span>Market Cap: $900B</span>
+                <span>52W High: $250</span>
+            </div>
+            <a href="stock-detail.html?symbol=META" class="btn-gold mt-4 inline-block">View More</a>
+        </div>
+
+        <!-- Amazon -->
+        <div class="card flex flex-col items-center text-center">
+            <img src="https://logo.clearbit.com/amazon.com" alt="AMZN Logo" class="h-12 w-12 mb-3 rounded-full">
+            <h3 class="text-lg font-semibold gold-text">Amazon.com <span class="text-gray-400">AMZN</span></h3>
+            <p class="mt-1 text-2xl font-bold">$3400.00</p>
+            <p class="mt-1 text-green-500 font-medium">▲ 0.8% (24h)</p>
+            <canvas id="sparkAMZN" class="sparkline w-full h-14"></canvas>
+            <div class="mt-3 w-full flex justify-between text-sm text-gray-400">
+                <span>Volume: 850k</span>
+                <span>Market Cap: $1.7T</span>
+                <span>52W High: $3550</span>
+            </div>
+            <a href="stock-detail.html?symbol=AMZN" class="btn-gold mt-4 inline-block">View More</a>
+        </div>
+
+        <!-- NVIDIA -->
+        <div class="card flex flex-col items-center text-center">
+            <img src="https://logo.clearbit.com/nvidia.com" alt="NVDA Logo" class="h-12 w-12 mb-3 rounded-full">
+            <h3 class="text-lg font-semibold gold-text">NVIDIA Corp. <span class="text-gray-400">NVDA</span></h3>
+            <p class="mt-1 text-2xl font-bold">$580.00</p>
+            <p class="mt-1 text-green-500 font-medium">▲ 2.2% (24h)</p>
+            <canvas id="sparkNVDA" class="sparkline w-full h-14"></canvas>
+            <div class="mt-3 w-full flex justify-between text-sm text-gray-400">
+                <span>Volume: 640k</span>
+                <span>Market Cap: $1.2T</span>
+                <span>52W High: $650</span>
+            </div>
+            <a href="stock-detail.html?symbol=NVDA" class="btn-gold mt-4 inline-block">View More</a>
+        </div>
+
+        <!-- Samsung -->
+        <div class="card flex flex-col items-center text-center">
+            <img src="https://logo.clearbit.com/samsung.com" alt="SSNLF Logo" class="h-12 w-12 mb-3 rounded-full">
+            <h3 class="text-lg font-semibold gold-text">Samsung Electronics <span class="text-gray-400">SSNLF</span></h3>
+            <p class="mt-1 text-2xl font-bold">$85.00</p>
+            <p class="mt-1 text-green-500 font-medium">▲ 1.1% (24h)</p>
+            <canvas id="sparkSSNLF" class="sparkline w-full h-14"></canvas>
+            <div class="mt-3 w-full flex justify-between text-sm text-gray-400">
+                <span>Volume: 1.5M</span>
+                <span>Market Cap: $500B</span>
+                <span>52W High: $95</span>
+            </div>
+            <a href="stock-detail.html?symbol=SSNLF" class="btn-gold mt-4 inline-block">View More</a>
+        </div>
+
+        <!-- Intel -->
+        <div class="card flex flex-col items-center text-center">
+            <img src="https://logo.clearbit.com/intel.com" alt="INTC Logo" class="h-12 w-12 mb-3 rounded-full">
+            <h3 class="text-lg font-semibold gold-text">Intel Corp. <span class="text-gray-400">INTC</span></h3>
+            <p class="mt-1 text-2xl font-bold">$55.00</p>
+            <p class="mt-1 text-red-500 font-medium">▼ 1.0% (24h)</p>
+            <canvas id="sparkINTC" class="sparkline w-full h-14"></canvas>
+            <div class="mt-3 w-full flex justify-between text-sm text-gray-400">
+                <span>Volume: 1.2M</span>
+                <span>Market Cap: $220B</span>
+                <span>52W High: $60</span>
+            </div>
+            <a href="stock-detail.html?symbol=INTC" class="btn-gold mt-4 inline-block">View More</a>
+        </div>
+
+        <!-- Pfizer -->
+        <div class="card flex flex-col items-center text-center">
+            <img src="https://logo.clearbit.com/pfizer.com" alt="PFE Logo" class="h-12 w-12 mb-3 rounded-full">
+            <h3 class="text-lg font-semibold gold-text">Pfizer Inc. <span class="text-gray-400">PFE</span></h3>
+            <p class="mt-1 text-2xl font-bold">$48.00</p>
+            <p class="mt-1 text-green-500 font-medium">▲ 0.7% (24h)</p>
+            <canvas id="sparkPFE" class="sparkline w-full h-14"></canvas>
+            <div class="mt-3 w-full flex justify-between text-sm text-gray-400">
+                <span>Volume: 1.1M</span>
+                <span>Market Cap: $270B</span>
+                <span>52W High: $50</span>
+            </div>
+            <a href="stock-detail.html?symbol=PFE" class="btn-gold mt-4 inline-block">View More</a>
+        </div>
+
+        <!-- Coca-Cola -->
+        <div class="card flex flex-col items-center text-center">
+            <img src="https://logo.clearbit.com/coca-colacompany.com" alt="KO Logo" class="h-12 w-12 mb-3 rounded-full">
+            <h3 class="text-lg font-semibold gold-text">Coca-Cola <span class="text-gray-400">KO</span></h3>
+            <p class="mt-1 text-2xl font-bold">$60.00</p>
+            <p class="mt-1 text-green-500 font-medium">▲ 0.9% (24h)</p>
+            <canvas id="sparkKO" class="sparkline w-full h-14"></canvas>
+            <div class="mt-3 w-full flex justify-between text-sm text-gray-400">
+                <span>Volume: 1.0M</span>
+                <span>Market Cap: $260B</span>
+                <span>52W High: $65</span>
+            </div>
+            <a href="stock-detail.html?symbol=KO" class="btn-gold mt-4 inline-block">View More</a>
+        </div>
+
+        <!-- Oracle -->
+        <div class="card flex flex-col items-center text-center">
+            <img src="https://logo.clearbit.com/oracle.com" alt="ORCL Logo" class="h-12 w-12 mb-3 rounded-full">
+            <h3 class="text-lg font-semibold gold-text">Oracle Corp. <span class="text-gray-400">ORCL</span></h3>
+            <p class="mt-1 text-2xl font-bold">$90.00</p>
+            <p class="mt-1 text-red-500 font-medium">▼ 0.7% (24h)</p>
+            <canvas id="sparkORCL" class="sparkline w-full h-14"></canvas>
+            <div class="mt-3 w-full flex justify-between text-sm text-gray-400">
+                <span>Volume: 350k</span>
+                <span>Market Cap: $230B</span>
+                <span>52W High: $95</span>
+            </div>
+            <a href="stock-detail.html?symbol=ORCL" class="btn-gold mt-4 inline-block">View More</a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const drawSpark = (id, data, color) => {
+        new Chart(document.getElementById(id), {
+            type:'line',
+            data:{ labels:['Mon','Tue','Wed','Thu','Fri'], datasets:[{data:data,borderColor:color,tension:0.3,fill:false}] },
+            options:{ responsive:true, plugins:{legend:{display:false}}, scales:{x:{display:false},y:{display:false}} }
+        });
+    }
+
+    drawSpark('sparkAAPL',[150,152,148,153,155],'#FFD700');
+    drawSpark('sparkTSLA',[720,725,715,730,720],'#FFD700');
+    drawSpark('sparkMSFT',[250,252,248,251,255],'#FFD700');
+    drawSpark('sparkGOOGL',[2800,2780,2790,2810,2800],'#FFD700');
+    drawSpark('sparkMETA',[210,212,208,215,210],'#FFD700');
+    drawSpark('sparkAMZN',[3400,3420,3380,3450,3400],'#FFD700');
+    drawSpark('sparkNVDA',[580,590,570,585,580],'#FFD700');
+    drawSpark('sparkSSNLF',[85,86,84,87,85],'#FFD700');
+    drawSpark('sparkINTC',[55,56,54,55,55],'#FFD700');
+    drawSpark('sparkPFE',[48,48.5,47.5,48,48],'#FFD700');
+    drawSpark('sparkKO',[60,61,59,60,60],'#FFD700');
+    drawSpark('sparkORCL',[90,91,89,90,90],'#FFD700');
+</script>
+
+</body>
+</html>
